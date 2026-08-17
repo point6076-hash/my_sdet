@@ -1,0 +1,30 @@
+[project]
+name = "my-sdet"
+version = "0.1.0"
+description = "Я хочу стать SDET"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.141.1",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.15.0",
+    "python-dotenv>=1.2.3",
+    "uvicorn[standard]>=0.52.3",
+]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.3.0",
+    "pytest>=9.1.1",
+    "ruff>=0.16.2",
+]
+
+[tool.mypy]
+python_version = "3.13"  # Укажите вашу версию Python (например, 3.10, 3.11, 3.12)
+disallow_untyped_defs = true  # Запрещает функции без указания типов
+disallow_incomplete_defs = true  # Запрещает частично заполненные типы (например, указан только вход, но не выход)
+check_untyped_defs = true  # Проверяет тела функций, даже если у самой функции нет типов
+warn_unused_ignores = true  # Ругается, если вы написали "# type: ignore", но ошибки там нет
+warn_return_any = true  # Предупреждает, если функция возвращает тип Any (неизвестный тип)
+ignore_missing_imports = true  # Игнорирует отсутствие типов в сторонних библиотеках, у которых нет аннотаций
+
