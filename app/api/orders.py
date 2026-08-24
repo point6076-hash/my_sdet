@@ -1,8 +1,9 @@
 from datetime import UTC, datetime
 from uuid import UUID, uuid4
 
-from fastapi import APIRouter, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 
+from app.core.auth import verify_token
 from app.models.order import (
     OrderCreate,
     OrderListResponse,
@@ -12,7 +13,9 @@ from app.models.order import (
 )
 from app.storage.repository import OrderNotFoundError, order_repository
 
-router = APIRouter(prefix="/orders", tags=["orders"])
+router = APIRouter(
+    prefix="/orders", tags=["orders"], dependencies=[Depends(verify_token)]
+)
 
 
 @router.post(path="", response_model=OrderOut, status_code=status.HTTP_201_CREATED)
